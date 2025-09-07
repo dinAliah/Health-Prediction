@@ -1,0 +1,100 @@
+<!--This is where you can put all your html website
+This is actually out template-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HerDiabeteX: Women's prediction using Random Forest</title>
+        
+    <!-- font awesome cdn link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" 
+    />
+    <!-- custom css file -->
+    <link rel="stylesheet" href="static/css/basestyle.css">
+    <!-- popular templating engine for Python-->
+    <title>{% block title %}Home{% endblock %}</title>
+    </head>
+    <body>
+      <!--Start Navigate Bar-->
+        <!--ignore button error-->
+        <header class = "header">
+
+          <a href="/" class="logo"><i class="fas fa-heartbeat"></i> HerDiabeteX </a>
+            <nav class = "navbar">
+            {% if user.is_authenticated %}
+            <a  id="home" href="/">Home</a>
+            <a href="/home">User</a>
+            <a  href="#icons">Benefit</a>
+            <a  href="#about">About</a>
+            <a  href="#review">FAQ</a>
+            <a  id="index" href="/form">Predict</a>
+            <a class="nav-item nav-link" id="logout" href="/logout">Log Out</a>
+            {% else %}
+            <a  href="#services">Benefit</a>
+            <a  href="#about">About</a>
+            <a  href="#review">FAQ</a>
+            <a  id="login" href="/login">Log In</a>
+            <a  id="signUp" href="/sign-up">Sign Up</a>
+            {% endif %}
+            
+          </nav>
+        
+      </header>
+      </nav>
+          <!--End Navigate Bar-->
+      <!--Start Error Messages-->
+      <!--will retrieves flashed messages from the Flask-->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+           {% if category == 'error' %}
+              <div class="alert alert-danger alert-dismissable fade show" role="alert">
+                 {{ message }}
+                 <!--ignore error button-->
+                <button type="button" class="close" data-dismiss="alert">
+                  <!--This is an 'x' icon-->
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+             {% else %}
+              <div class="alert alert-success alert-dismissable fade show" role="alert">
+                {{ message }}
+                  <button type="button" class="close" data-dismiss="alert">
+                    <!--This is an 'x' icon-->
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      <!--End Error Messages-->
+      <div class="container"> 
+        {% block content %} 
+        {% endblock %} 
+      </div>
+      <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+    <script 
+      type = "text/javascript"
+      src = "{{url_for('static', filename = 'index.js') }}"
+      ></script>
+    </body>
+</html>

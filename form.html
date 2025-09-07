@@ -1,0 +1,52 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/css/formstyle.css">
+    <title>Prediction Form</title>
+</head>
+<body>
+    <!--template inherintance Jijja2 template-->
+    {% extends "base.html" %} {% block title %}Sign Up{% endblock %}
+    <title>Sign Up</title>
+    <!--title block-->
+    {% block content %} 
+    <!--Prediction Form Starts-->
+    <div class="containers">
+        <div class="box form-box">
+            <header>Predition Form</header>
+            <form action="{{ url_for('auth.predict')}}" method="POST">
+                <div class="field input">
+                    <label for="hbA1c">HbA1c Level <span>HbA1c level must be between 1 and 20 ex: 6.6</span></label>
+                    <input type="number" step="any" class="form-control" id="hbA1c" name="hbA1c" placeholder="Enter your HbA1c Level" required>
+                </div>
+                <div class="field input">
+                    <label for="glucose">Glucose Level <span>Glucose level must be between 70 and 600 ex: 90</span></label>
+                    <input type="number" step="any" class="form-control" id="glucose" name="glucose" placeholder="Enter your Glucose Level" required>
+                </div>
+                <div class="field input">
+                    <label for="bmi">BMI <span>BMI must be between 10.99 and 60.00 ex: 22.43</span></label>
+                    <input type="number" step="any" class="form-control" id="bmi" name="bmi" placeholder="Enter your BMI" required>
+                </div>
+                <div class="field input">
+                    <label for="age">Age</label>
+                    <input type="number" class="form-control" id="age" name="age" placeholder="Enter your Age" required>
+                </div>
+                <div class="field input">
+                    <label for="hypertension">Do you have hypertension?</label>
+                    <select class="field-control" id="hypertension" name="hypertension" required>
+                        <option value="" disabled selected hidden> Select an option</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <input type="submit" class="btn" name="submit" value="Predict" required>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <!--Prediction Form Ends-->
+    {% endblock %}
+<!--End Title block-->
+</body>

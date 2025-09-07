@@ -1,0 +1,29 @@
+
+<head>
+<!-- custom css file-->
+<link rel="stylesheet" href="static/css/homestyle.css">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8sh+WyC8gfoLXPvx6" crossorigin="anonymous">
+</head>
+
+<body>
+    <!--template inherintance Jijja2 template-->
+    {% extends "base.html" %} {% block title %}Home{% endblock %}
+    <!--title block-->
+    {% block content %} 
+    <div class="case-container">
+        <div class="case-notes">
+            <div class="box">
+                <h1 align="center">Past Prediction</h1>
+                <ul class="list-group list-group-flush" id="notes">
+                    {% for note in user.notes %}
+                    <li class="list-group-item">
+                        <span>{{ note.data }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+<!--End Title block-->
+</body>

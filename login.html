@@ -1,0 +1,38 @@
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- custom css file -->
+    <link rel="stylesheet" href="static/css/formstyle.css">
+</head>
+<body>
+    <!--template inherintance Jijja2 template-->
+    {% extends "base.html" %} {% block title %}Log In{% endblock %}
+    <title>Log In</title>
+<!--title block-->
+{% block content %} 
+<!--Start Log In Form-->
+<div class="containers">
+    <div class="box form-box">
+        <header>Log In</header>
+        <form action="" method="POST">
+            <div class="field input">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email" autocomplete="off" required>
+            </div>
+            <div class="field input">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password1" placeholder="Enter Password" autocomplete="off" required>
+            </div>
+            <div class="field">
+                <input type="submit" class="btn" name="submit" value="Log In">
+            </div>
+            <div class="link">
+                Don't have account yet? <a href="/sign-up">Sign Up Now</a>
+            </div>
+        </form>
+    </div>
+</div>
+<!--End Log In Form-->
+{% endblock %}
+</body>

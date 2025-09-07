@@ -1,0 +1,186 @@
+<head>
+<!-- font awesome cdn link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- custom css file -->
+<link rel="stylesheet" href="static/css/style.css">
+<body>
+<!--template inheritance Jinja2 template-->
+{% extends "base.html" %} {% block title %}Home{% endblock %}
+<!--title block-->
+{% block content %} 
+<!-- home section starts -->
+<section class="home" id="home">
+    <div class="image">
+        <img src="static/img/examination-female.svg" alt="">
+    </div>
+
+    <div class="content">
+        <h3>Empowering Women Through Predictive Health</h3>
+        <p>Welcome to HerDiabeteX, where we empower women through proactive diabetes prediction.
+            Facing the unique challenges of women's health, we ultilize Random Forest, an advanced machine learning algorithn,
+            for personalized and accurate predictions. Join us in revolutionizing wellness for women.
+        </p>
+        <a href="/login" class="btn"> Get Started <span class="fas fa-chevron-right"></span></a>
+    </div>
+</section>
+<!-- home section end -->
+<!-- icons section starts -->
+<section class="icons-container">
+    <h1 class="heading"> Our <span>Benefit </span></h1>
+    <div class="icons">
+        <i class="fas fa-users"></i>
+        <h3>Personalized Prediction</h3>
+        <p>Provide personalized predictions for diabetes risk tailored specifically to individual user</p>
+    </div>
+    <div class="icons">
+        <i class="fas fa-desktop"></i>
+        <h3>User-Friendly interface</h3>
+        <p> The prediction system acccessible and easy to use all individuals</p>
+    </div>
+    <div class="icons">
+        <i class="fas fa-lock"></i>
+        <h3>Secure and Confidential</h3>
+        <p>Confidentiality of the data, building trust in the platform</p>
+    </div>
+    <div class="icons">
+        <i class="fas fa-bell"></i>
+        <h3>Real-time updates</h3>
+        <p>Provide real-time updates to keep user informed and engaged</p>
+    </div>
+</section>
+<!-- icons section ends -->
+<!--service section starts-->
+<section class="services" id="services">
+    <h1 class="heading" style= "color: white;"> Why <span>Join DiabeteX</span></h1>
+    <div class="box-container">
+        <div class="box">
+            <i class="fas fa-code-branch"></i>
+            <h3>Random Forest Algorithm</h3>
+            <p> Exprince the power of our cutting-edge Random Forest algorithm.
+                Unlike traditional methods, this sophisticated machine learning approach 
+                ensures highly accurate prediction, adapting to your evolving health needs.
+            </p>
+            <a href="/login" class="btn"> Try Now! <span class="fas fa-chevron-right"></span></a>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-ambulance"></i>
+            <h3>Empowering Women's Health</h3>
+            <p>HerDiabeteX is dedicated to empowering women through proactive health management.
+                Our platform is designed to address the unique challenges and prioritties of women's 
+                well-being
+            </p>
+            <a href="/login" class="btn"> Try Now! <span class="fas fa-chevron-right"></span></a>
+        </div>
+
+        <div class="box">
+            <i class="fas fa-user-md"></i>
+            <h3>Educational Resources</h3>
+            <p>Access a wealth educational resources within HerDiabeteX.
+                STay informed about diabetes prevention, health tips, and the latest advancement in women's 
+                wellnwss throught our curated content.
+            </p>
+            <a href="/login" class="btn"> Try Now! <span class="fas fa-chevron-right"></span></a>
+        </div>
+    </div>
+</section>
+<!--service section ends-->
+<!-- about section starts -->
+<section class="about" id="about">
+    <h1 class="heading"> <span>about</span> us </h1>
+    <div class="row">
+        <div class="image">
+            <img src="static/img/examination.gif" alt="">
+        </div>
+        <div class="content">
+            <h3>We take care of your healthy life</h3>
+            <p> Our mission is to cultivate a community where knowledge is a catalyst for proactive health decisions. Through this platform, we aspire to inspire a new era of wellness, ensuring that every woman has the tools and insights needed to take charge of her health journey. Join us in this transformative endeavor as we navigate the path towards a healthier and happier future together.</p>
+            <a href="/login" class="btn">Learn more<span class="fas fa-chevron-right"></span></a>
+        </div>
+    </div>
+</section>
+<!-- about section end -->
+ <!--review section starts-->
+ <section class="review" id="review">
+    <h1 class="heading" style="color: white;"> FAQ</h1>
+    <div class="box-container">
+        <div class="box">
+            <img src="static/img/3430599_avatar_fashion_female_girl_heart_icon.png" alt="">
+            <h3>What is HerDiabeteX?</h3>
+            <p class="text">HerDiabeteX is a revolutionary platform using machine learning to provide personalized predictions for diabetes risk in women.</p>                    
+        </div>
+        <div class="box">
+            <img src="static/img/3430599_avatar_fashion_female_girl_heart_icon.png" alt="">
+            <h3>How can I access HerDiabeteX?</h3>
+            <p class="text">You can access DiabeteX through our website. Simply sign up and start using our user-friendly interface.</p>                    
+        </div>
+        <div class="box">
+            <img src="static/img/3430599_avatar_fashion_female_girl_heart_icon.png" alt="">
+            <h3>How often should I use HerDiabeteX for predictions? </h3>
+            <p class="text">HerDiabeteX usage frequency depends on individual preferences and health goals. For most users, regular weekly or monthly usage provides consistent insights into diabetes risk. The platform is designed to be flexible, allowing users to access predictions as needed.
+            </p>
+            
+        </div>
+    </div>
+</section>
+<!--review section end-->
+ <!--booking section start-->
+ <section class="book" id="book">
+    <h1 class="heading"><span>Get </span> Started </h1>
+    <div class="row">
+        <div class="image">
+            <img src="static/img/glucometer.gif" alt="">
+        </div>
+        <form action="">
+            <h3>Sign Up Now</h3>
+            <p>Take charge of your health journey with DiabeteX-where health is  our priority.</p>
+            <a href="/sign-up" class="btn"> Sign Up <span class="fas fa-chevron-right"></span></a>
+        </form>
+    </div>
+</section>
+<!--booking section end-->
+<!--footer section stars-->
+<section class="footer">
+    <div class="box-container">
+        <div class="box">
+            <h3>quick link</h3>
+            <a href="home.html"><i class="fas fa-chevron-right"></i>home</a>
+            <a href="#about"><i class="fas fa-chevron-right"></i>about</a>
+            <a href="#services"><i class="fas fa-chevron-right"></i>benefit</a>
+            <a href="#review"><i class="fas fa-chevron-right"></i>FAQ</a>
+            <a href="#book"><i class="fas fa-chevron-right"></i>book</a>
+        </div>
+        <div class="box">
+            <h3>our services</h3>
+            <a href="#"><i class="fas fa-chevron-right"></i>dental care</a>
+            <a href="#"><i class="fas fa-chevron-right"></i>message therapy</a>
+            <a href="#"><i class="fas fa-chevron-right"></i>cardioloty</a>
+            <a href="#"><i class="fas fa-chevron-right"></i>diagnosis</a>
+            <a href="#"><i class="fas fa-chevron-right"></i>ambulance service</a>
+        </div>
+        <div class="box">
+            <h3>contact info</h3>
+            <a href="#"><i class="fas fa-phone"></i>+123-456-789</a>
+            <a href="#"><i class="fas fa-phone"></i>+111-222-333</a>
+            <a href="#"><i class="fas fa-envelope"></i>example@email.com</a>
+            <a href="#"><i class="fas fa-envelope"></i>example@email.com</a>
+            <a href="#"><i class="fas fa-map-marker-alt"></i>Selangor, Malaysia</a>
+        </div>
+        <div class="box">
+            <h3>follow us</h3>
+            <a href="#"><i class="fab fa-facebook-f"></i> facebook</a>
+            <a href="#"><i class="fab fa-twitter"></i> twitter</a>
+            <a href="#"><i class="fab fa-instagram"></i> instagram</a>
+            <a href="#"><i class="fab fa-linkedin"></i> linkedin</a>
+            <a href="#"><i class="fab fa-pinterest"></i> pinterest</a>
+        </div>
+    </div>
+    <div class="credit"> created by <span>mr.web designer</span>| all rights reserved</div>
+</section>
+<!--footer section ends-->
+{% endblock %}
+<!--End Title block-->
+</body>
+</head>

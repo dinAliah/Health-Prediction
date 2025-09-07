@@ -1,0 +1,43 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="static/css/predictionstyle.css">
+  <title>Prediction Form</title>
+</head>
+<body>
+  <!--template inheritance Jinja2 template-->
+  {% extends "base.html" %} {% block title %}Prediction Result{% endblock %}
+  <title>Prediction Result</title>
+  <!--title block-->
+  {% block content %} 
+  <!--Prediction section Start-->
+    <div class="containers1">
+      <div class="box result-box">
+        <div class="result">
+          <p align="center">Your Diabetes Prediction: </p>
+          {% if prediction == 1 %} <!--Cari why is it 1?--> <!--Mostly will get Diabetic-->
+            <h2 class="text-success">Highest chance of getting diabetes</h2>
+          {% elif prediction == 0 %} <!--Cari why is it 0--> <!--Mostly will not get Diabetic-->
+            <h2 class="text-danger">Lower chance of getting diabetes</h2>
+          {% else %}
+            <h2 class="text-warning">Missing or incorrect data</h2>
+          {% endif %}
+        </div>
+          <div class="details">
+            <!--Display the entered data-->
+            <p>Details: </p>
+            <ul>
+              <li><strong>HbA1c Level: </strong>{{ note_data.split('\n')[1].split(':')[1] }}</li>
+              <li><strong>Glucose Level: </strong>{{ note_data.split('\n')[2].split(':')[1] }}</li>
+              <li><strong>BMI: </strong>{{ note_data.split('\n')[3].split(':')[1] }}</li>
+              <li><strong>Age: </strong>{{ note_data.split('\n')[4].split(':')[1] }}</li>
+              <li><strong>Hypertension: </strong>{{ note_data.split('\n')[5].split(':')[1] }}</li>
+            </ul>
+          </div>
+        <div class="link">
+          <p><a href="{{ url_for('auth.form') }}">Back to Prediction Form</a></p>
+        </div>
+      </div>
+    </div>
+  {% endblock %}
+  <!--End Title block-->

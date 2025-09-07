@@ -1,0 +1,47 @@
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- custom css file -->
+    <link rel="stylesheet" href="static/css/formstyle.css">
+</head>
+<body>
+    <!--template inherintance Jijja2 template-->
+    {% extends "base.html" %} {% block title %}Sign Up{% endblock %}
+    <title>Sign Up</title>
+<!--title block-->
+{% block content %} 
+<!--Start Sign Up Form-->
+<div class="containers">
+    <div class="box form-box">
+        <header>Sign Up</header>
+        <form action="" method="POST">
+            <div class="field input">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter Your Email" autocomplete="off" required>
+            </div>
+            <div class="field input">
+                <label for="firstName">First Name</label>
+                <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Enter Your First Name" autocomplete="off" required>
+            </div>
+            <div class="field input">
+                <label for="password1">Password</label>
+                <input type="password" class="form-control" id="password1" name="password1" placeholder="Enter Your Password" autocomplete="off" required>
+            </div>
+            <div class="field input">
+                <label for="password2">Confirmation Password</label>
+                <input type="password" class="form-control" id="password2" name="password2" placeholder="Enter Your Password Again" autocomplete="off" required>
+            </div>
+            <div class="field">
+                <input type="submit" class="btn" name="submit" value="Sign Up" required>
+            </div>
+            <div class="link">
+                Already a member? <a href="/login">Log In Now</a>
+            </div>
+        </form>
+    </div>
+</div>
+<!--End Sign Up Form-->
+ 
+{% endblock %}
+</body>
